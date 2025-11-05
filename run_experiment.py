@@ -15,7 +15,6 @@ def main():
     parser.add_argument("--track", action="store_true", help="enable wandb tracking")
     args = parser.parse_args()
 
-    # Create timestamped run directory
     run_name = f"{args.algo}_{args.env_id}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
     os.makedirs(f"runs/{run_name}", exist_ok=True)
 
@@ -40,7 +39,6 @@ def main():
             "--seed", str(args.seed)
         ]
 
-    # Optional flags
     if args.capture_video:
         cmd.append("--capture-video")
     if args.track:
@@ -48,14 +46,12 @@ def main():
 
     print("▶️ Running command:\n", " ".join(cmd))
 
-    # Run the chosen algorithm
     try:
         subprocess.run(cmd, check=True)
         status = "done"
     except subprocess.CalledProcessError:
         status = "error"
 
-    # CSV logging section
     os.makedirs("results", exist_ok=True)
     log_path = os.path.join("results", "experiment_log.csv")
 
@@ -70,7 +66,7 @@ def main():
             args.total_timesteps,
             status
         ])
-    print(f"✅ Logged run info to {log_path}")
+    print(f"Logged run info to {log_path}")
 
 if __name__ == "__main__":
     main()
